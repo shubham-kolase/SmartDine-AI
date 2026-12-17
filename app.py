@@ -46,10 +46,12 @@ def money(n):
 # PERSISTENT LOGIN AUTHENTICATION
 # ==================================================
 
-demo_email = config(
-    "DEMO_EMAIL",
-    "admin@smartdine.demo"
-)
+demo_email = str(
+    config(
+        "DEMO_EMAIL",
+        "admin@smartdine.demo"
+    )
+).strip().lower()
 
 password_hash = config("DEMO_PASSWORD_HASH")
 cookie_key = config("COOKIE_KEY")
@@ -82,13 +84,11 @@ credentials = {
 # Initialize persistent authentication
 authenticator = stauth.Authenticate(
     credentials=credentials,
-    cookie_name="smartdine_auth",
+    cookie_name="smartdine_auth_v2",
     cookie_key=cookie_key,
     cookie_expiry_days=8 / 24,
     auto_hash=False
 )
-
-
 # Login page
 if not st.session_state.get("authentication_status"):
 
@@ -126,7 +126,6 @@ elif auth_status is None:
     st.info("Please sign in to access SmartDine AI.")
     st.stop()
 
-
 # ==================================================
 # SIDEBAR NAVIGATION
 # ==================================================
@@ -135,6 +134,7 @@ st.sidebar.title("🍽️ SmartDine AI")
 
 st.sidebar.caption("Restaurant Management System")
 
+st.sidebar.success("Welcome, Restaurant Admin")
 
 page = st.sidebar.radio(
     "Workspace",
