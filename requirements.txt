@@ -1,7 +1,10 @@
-streamlit>=1.40,<2
+streamlit==1.68.0
 pandas>=2.0,<3
 plotly>=5.20,<7
 scikit-learn>=1.4,<2
 reportlab>=4,<5
 groq>=0.13,<2
 streamlit-authenticator==0.4.2
+extra-streamlit-components==0.1.81
+bcrypt==5.1.0
+PyJWT==2.15.1
